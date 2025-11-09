@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Удаление товара</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+  color: #eee;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+  padding: 20px;
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 50px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: #fff;
+  text-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+}
+
+.buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+button, .cancel-btn {
+  cursor: pointer;
+  padding: 14px 36px;
+  border: none;
+  border-radius: 35px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  transition: all 0.3s ease;\
+}
+
+button[type="submit"] {
+  background: linear-gradient(135deg, #e63946 0%, #d90429 100%);
+  color: #fff;
+  box-shadow: 0 6px 25px rgba(230, 57, 70, 0.3);
+}
+button[type="submit"]:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 12px 35px rgba(230, 57, 70, 0.5);
+}
+
+.cancel-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  color: #eee;
+  backdrop-filter: blur(8px);
+  text-decoration: none;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+.cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #667eea;
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+/* Маленькие экраны */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.7rem;
+    margin-bottom: 40px;
+  }
+  button, .cancel-btn {
+    padding: 12px 26px;
+    font-size: 1rem;
+  }
+}
+</style>
+</head>
+<body>
+
+  <h1>Вы уверены, что хотите удалить этот товар? 😢</h1>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="buttons">
+      <button type="submit">🗑️ Да, удалить</button>
+      <a href="{% url 'products' %}" class="cancel-btn">⬅️ Нет, оставить</a>
+    </div>
+  </form>
+
+</body>
+</html>
